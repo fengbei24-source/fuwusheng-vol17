@@ -174,3 +174,22 @@ a{color:#333}a:hover{color:#000}
 @media (min-width: 768px) {
   .title::before { content: ''; position: absolute; z-index: -1; inset: -70px 190px -50px; background: radial-gradient(closest-side, rgba(251, 249, 244, .95), rgba(251, 249, 244, .85) 55%, rgba(251, 249, 244, 0)); }
 }
+
+/* 目錄最下方：花束玩法 */
+.howto { margin: 44px 0 0; padding: 24px 22px; background: #f3efe6; font-family: 'Noto Sans TC', sans-serif; }
+.howto h3 { margin: 0 0 16px; font: 600 22px 'Noto Serif TC', serif; }
+.howto .steps { display: grid; gap: 14px; }
+.howto .step { display: flex; gap: 12px; margin: 0; font-size: 15px; line-height: 1.7; }
+.howto em { font-style: normal; }
+.howto b { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #111; color: #fff; font: 500 14px/26px 'Space Grotesk', sans-serif; text-align: center; }
+@media (min-width: 768px) { .howto .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; } .howto .step { flex-direction: column; gap: 8px; } }
+
+/* 手機：插圖在右側；電腦：插圖在上方 */
+.howto .step { align-items: center; }
+.howto em { flex: 1; }
+.step-art { order: 3; flex: none; width: 72px; height: 72px; overflow: visible; }
+@media (min-width: 768px) {
+  .howto .step { align-items: flex-start; }
+  .step-art { order: -1; align-self: center; width: 130px; height: 130px; margin-bottom: 6px; }
+  .howto em { flex: none; }
+}

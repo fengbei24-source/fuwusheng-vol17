@@ -167,3 +167,27 @@ window.addEventListener('resize', () => {
   fit();
 });
 fit();
+
+// 花束玩法的小插圖：一朵 → 收進兩朵 → 紮成一束
+// 花的資料在後面才載入，等整頁讀完再畫
+addEventListener('DOMContentLoaded', () => {
+  const steps = document.querySelectorAll('.howto .step');
+  if (!steps.length) return;
+  // [花, x, y, 大小]；莖都收在下方中央
+  const art = [
+    [['gerbera', 60, 42, .6]],
+    [['tulip', 40, 40, .48], ['daisy', 80, 34, .5]],
+    [['tulip', 34, 44, .42], ['daisy', 86, 42, .42], ['sunflower', 60, 28, .52]],
+  ];
+  steps.forEach((step, i) => {
+    const stems = art[i].map(([, x, y]) => `<path d="M${x} ${y}Q${x} 80 60 112" stroke="#6f9a5b" stroke-width="3" fill="none"/>`).join('');
+    const heads = art[i].map(([name, x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})">${HEADS[name]()}</g>`).join('');
+    const leaf = '<path d="M60 96C70 78 88 76 96 78 90 92 76 100 60 96Z" fill="#7fa66b"/>';
+    // 第三步：和花束頁同款的包裝紙，後襯在花後面、前摺蓋住花梗
+    const back = '<path d="M60 116L8 44 24 42 30 24 46 30 60 14 74 30 90 24 96 42 112 44Z" fill="#d9b9ae"/><path d="M60 110L18 50 34 46 44 34 60 40 76 34 86 46 102 50Z" fill="#fbf3ec"/>';
+    const front = '<path d="M102 50Q74 66 38 78L52 116H68Z" fill="#ead6c3"/><path d="M18 50Q46 66 82 78L68 116H52Z" fill="#d8bba0"/><path d="M18 50Q46 66 82 78" stroke="#fffaf2" stroke-width="2" fill="none"/>'
+      + '<path d="M60 94C44 82 34 86 36 94 38 102 50 100 60 94ZM60 94C76 82 86 86 84 94 82 102 70 100 60 94Z" fill="#b9555f"/><path d="M57 96L46 116H53L60 100 67 116H74L63 96Z" fill="#a84a55"/><rect x="54" y="89" width="12" height="11" rx="4" fill="#c9646d"/>';
+    const art2 = i === 2 ? back + stems + heads + front : stems + heads + leaf;
+    step.insertAdjacentHTML('afterbegin', `<svg class="step-art" viewBox="0 0 120 120" aria-hidden="true">${art2}</svg>`);
+  });
+});

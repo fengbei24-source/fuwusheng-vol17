@@ -95,6 +95,15 @@ body::after { content: ""; position: fixed; inset: 0; background: url(../assets/
 @media (prefers-reduced-motion: reduce) { .gift-bloom, .gift-wreath { transition: none; } }
 /* 睡蓮沒有莖，收掉文章頁下方的空白 */
 .bloom svg.water { margin-bottom: -90px; }
-/* 薰衣草是長穗，由下往上長出來 */
-.bloom svg.spike .head { transform-box: fill-box; transform-origin: 50% 100%; animation: rise 1.8s ease-out backwards; }
-@keyframes rise { from { transform: scale(.5, .12); } }
+/* 文章頁開場：梗往上長 → 葉子展開 → 花苞 → 開花 */
+.bloom svg:not(.water) > path:nth-of-type(1) { stroke-dasharray: 1; animation: stem-up .9s ease-out backwards; }
+.bloom svg:not(.water) > path:nth-of-type(2) { transform-origin: 0 106px; animation: leaf-out .6s .6s ease-out backwards; }
+.bloom .sprout { opacity: 0; transform-origin: 0 21px; animation: sprout 1.2s .75s ease-out; }
+.bloom .head { animation: open 1.2s 1.6s cubic-bezier(.2, .8, .3, 1) backwards; }
+/* 花苞本身和長穗的薰衣草：不換花苞，直接從梗頂長出來 */
+.bloom svg.spike .head { transform-origin: 0 22px; animation: rise 1.4s .8s ease-out backwards; }
+@keyframes stem-up { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0; } }
+@keyframes leaf-out { from { transform: scale(0); } }
+@keyframes sprout { 0% { opacity: 0; transform: scale(.2); } 35%, 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.8); } }
+@keyframes open { from { transform: scale(.12); opacity: 0; } 30% { opacity: 1; } }
+@keyframes rise { from { transform: scale(.5, .05); opacity: 0; } 20% { opacity: 1; } }

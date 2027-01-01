@@ -7,6 +7,12 @@ const $ = (s) => document.querySelector(s);
 
 document.title = `${f.title}｜服務聲 Vol.17`;
 $('.bloom').innerHTML = flowerSVG(f.shape);
+// 開場和目錄底部一樣：梗先長出來，頂端結花苞，再開成花
+const stem = document.querySelector('.bloom svg:not(.water) > path');
+if (stem) stem.setAttribute('pathLength', '1');
+if (!['bud', 'lavender'].includes(f.shape)) {
+  $('.bloom .head').insertAdjacentHTML('beforebegin', `<g class="sprout">${HEADS.bud()}</g>`);
+}
 $('.card-meaning').textContent = `${f.flower}｜${f.meaning}（暫定）`;
 $('h1').textContent = f.title;
 $('.person').textContent = `${f.person}｜${f.role}`;

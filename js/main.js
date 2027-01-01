@@ -117,8 +117,8 @@ function setFlower(i, o) {
   parts[i].bud.forEach((el) => { el.style.transform = `scale(${(0.45 + 0.55 * (1 - v)).toFixed(3)})`; el.style.opacity = bo.toFixed(3); });
 }
 
-function update() {
-  const t = window.scrollY / scale;                                   // 換算回設計稿座標
+function update(y = window.scrollY) {
+  const t = y / scale;                                   // 換算回設計稿座標
   const max = (document.documentElement.scrollHeight - window.innerHeight) / scale;
   const p = clamp(t / CLOSE_DISTANCE);                                // 封面收合進度
   const q = max > 0 ? clamp((t - (max - 520)) / 440) : 0;              // 底部開花進度
@@ -133,14 +133,37 @@ function update() {
   }
 }
 
-let ticking = false;
+// 花緩緩追上捲動位置：滾輪或手指一次跳很多，開合還是連續的
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
+let shown = window.scrollY;
+let running = false;
+let prev = 0;
 let idle;
+
+function follow(now) {
+  const dt = Math.min(64, Math.max(0, now - prev));
+  prev = now;
+  const target = window.scrollY;
+  shown += (target - shown) * (REDUCED.matches ? 1 : 1 - Math.exp(-dt / 110));
+  if (Math.abs(target - shown) < 0.5) shown = target;
+  update(shown);
+  running = shown !== target;
+  if (running) requestAnimationFrame(follow);
+}
+
 window.addEventListener('scroll', () => {
   // 捲動中先暫停花的搖曳，把效能留給開合
   root.classList.add('scrolling');
   clearTimeout(idle);
   idle = setTimeout(() => root.classList.remove('scrolling'), 180);
-  if (!ticking) { requestAnimationFrame(() => { update(); ticking = false; }); ticking = true; }
+  if (!running) { running = true; prev = performance.now(); requestAnimationFrame(follow); }
 }, { passive: true });
-window.addEventListener('resize', fit);
+
+// 手機捲動時網址列收合也會觸發 resize；寬度沒變就不重新排版
+let lastWidth = root.clientWidth;
+window.addEventListener('resize', () => {
+  if (MOBILE.matches && root.clientWidth === lastWidth) return;
+  lastWidth = root.clientWidth;
+  fit();
+});
 fit();

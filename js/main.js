@@ -12,9 +12,19 @@ const root = document.documentElement;
 const page = document.getElementById('page');
 let scale = 1;
 
+const MOBILE = window.matchMedia('(max-width: 767px)');
+const MOBILE_VISIBLE_W = 820;   // 手機上封面插畫左右裁切後保留的寬度（設計稿 px）
+
 function fit() {
-  scale = Math.min(1, window.innerWidth / DESIGN_W, window.innerHeight / DESIGN_H);
-  root.style.setProperty('--scale', scale);
+  const w = root.clientWidth;
+  if (MOBILE.matches) {
+    scale = w / MOBILE_VISIBLE_W;                 // 手機：只縮放插畫，文字維持原字級
+    root.style.setProperty('--art', scale);
+    root.style.setProperty('--scale', 1);
+  } else {
+    scale = Math.min(1, w / DESIGN_W, window.innerHeight / DESIGN_H);
+    root.style.setProperty('--scale', scale);
+  }
   update();
 }
 

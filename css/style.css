@@ -52,7 +52,7 @@
   --f33-os: 0.12; --f33-oo: 0; --f33-bs: 1; --f33-bo: 1;
 }
 
-html, body { margin: 0; background: #ebe8e0; }
+html, body { margin: 0; background: #ebe8e0; overflow-x: clip; }
 #page { width: 1080px; margin: 0 auto; zoom: var(--scale, 1); }
 body{margin:0}
 a{color:#333}a:hover{color:#000}
@@ -65,3 +65,31 @@ a{color:#333}a:hover{color:#000}
 @keyframes sway{0%{transform:rotate(-1.6deg)}100%{transform:rotate(1.8deg)}}
 @keyframes fog{0%{transform:translateX(-7%)}100%{transform:translateX(7%)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+/* 手機版（寬度 767px 以下）
+ * 封面插畫依 --art 縮放並貼齊畫面底部、左右裁切；刊頭、標語、目錄改用實際字級。
+ * 版面樣式多寫在 index.html 的 inline style，所以這裡需要 !important。 */
+@media (max-width: 767px) {
+  html, body { background: #fbf9f4; }
+  #page { width: 100% !important; zoom: 1; }
+
+  .cover { width: 100% !important; height: 100vh !important; height: 100svh !important; }
+  .art { position: absolute; left: 50%; bottom: 0; width: 1080px; height: 1350px; margin-left: -540px;
+         transform: scale(var(--art, 0.45)); transform-origin: 50% 100%; }
+  .art { -webkit-mask-image: linear-gradient(transparent, #000 18%); mask-image: linear-gradient(transparent, #000 18%); }
+  .hint { bottom: 10px !important; font-size: 11px !important; }
+  .mast { left: 20px !important; right: 20px !important; top: 20px !important; padding-bottom: 8px !important; }
+  .mast span { font-size: 11px !important; letter-spacing: 0.04em !important; }
+  .tagline { left: 20px !important; top: 68px !important; font-size: 20px !important; }
+  .spacer { height: calc(700px * var(--art, 0.45)) !important; }
+
+  .toc { min-height: 0 !important; padding: 56px 24px 0 !important; }
+  .toc h2 { margin: 8px 0 28px !important; font-size: 44px !important; }
+  .toc > p:first-child { font-size: 13px !important; }
+  .toc li { grid-template-columns: 36px minmax(0, 1fr) !important; gap: 2px 12px !important; padding: 18px 0 !important; }
+  .toc li span:nth-child(1) { font-size: 14px !important; }
+  .toc li span:nth-child(2) { font-size: 26px !important; }
+  .toc li span:nth-child(3) { grid-column: 2; font-size: 18px !important; }
+  .toc ul + p { margin-top: 64px !important; font-size: 18px !important; }
+  .strip { width: 1080px; zoom: var(--art, 0.45); margin: 24px 0 0 calc(-130px - 24px / var(--art, 0.45)) !important; }
+}

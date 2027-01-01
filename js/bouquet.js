@@ -49,3 +49,13 @@ if (!document.querySelector('.bouquet-page')) {
 }
 addEventListener('pageshow', refreshBouquet);
 addEventListener('storage', refreshBouquet);
+
+// 手機版首頁：封面上先不顯示按鈕，避免蓋住副標；捲到目錄才出現
+const tocSection = document.querySelector('.cover') && document.getElementById('toc');
+if (tocSection) {
+  const onCover = () => document.body.classList.toggle('on-cover', tocSection.getBoundingClientRect().top > innerHeight * .5);
+  addEventListener('scroll', onCover, { passive: true });
+  addEventListener('resize', onCover);
+  addEventListener('pageshow', onCover);
+  onCover();
+}

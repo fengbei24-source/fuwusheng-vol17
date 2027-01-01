@@ -93,3 +93,32 @@ a{color:#333}a:hover{color:#000}
   .toc ul + p { margin-top: 64px !important; font-size: 18px !important; }
   .strip { width: 1080px; zoom: var(--art, 0.45); margin: 24px 0 0 calc(-130px - 24px / var(--art, 0.45)) !important; }
 }
+
+/* 電腦與平板（寬度 768px 以上）：封面與目錄鋪滿螢幕
+ * 插畫依 --art 縮放、置中貼齊底部，左右由 main.js 補上花草。 */
+@media (min-width: 768px) {
+  html, body { background: #fbf9f4; }
+  #page { width: 100% !important; zoom: 1; }
+
+  .cover { width: 100% !important; height: 100vh !important; }
+  .art { position: absolute; left: 50%; bottom: 0; width: 1080px; height: 1350px; margin-left: -540px;
+         transform: scale(var(--art, 0.6)); transform-origin: 50% 100%; }
+  .art > svg { overflow: visible; }
+  .art > div[style*="left: -10%"] { left: -150% !important; width: 400% !important; }  /* 草地與霧氣橫跨整個螢幕 */
+  .art-short .art { -webkit-mask-image: linear-gradient(transparent, #000 18%); mask-image: linear-gradient(transparent, #000 18%); }
+  .mast { left: 40px !important; right: 40px !important; top: 28px !important; padding-bottom: 10px !important; }
+  .mast span { font-size: 14px !important; }
+  .tagline { left: 40px !important; top: 92px !important; font-size: clamp(20px, 2vw, 30px) !important; }
+  .hint { bottom: 14px !important; font-size: 12px !important; }
+  .spacer { height: calc(700px * var(--art, 0.6)) !important; }
+
+  .toc { min-height: 100vh !important; padding: 72px max(40px, 50% - 440px) 0 !important; }
+  .toc h2 { margin: 8px 0 32px !important; font-size: 56px !important; }
+  .toc li { padding-top: 20px !important; padding-bottom: 20px !important; }
+  .toc li span:nth-child(2) { font-size: 28px !important; }
+  .toc li span:nth-child(3) { font-size: 20px !important; }
+  .toc ul + p { margin-top: 80px !important; font-size: 24px !important; }
+  .strip { width: 100vw; height: calc(460px * var(--art, 0.6)) !important; margin: 24px calc(50% - 50vw) 0 !important; }
+  .strip > svg { margin-left: calc(50vw - 540px); transform: scale(var(--art, 0.6)); transform-origin: 540px 0; overflow: visible; }
+}
+@media (max-width: 767px) { .side { display: none; } }

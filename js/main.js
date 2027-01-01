@@ -22,10 +22,49 @@ function fit() {
     root.style.setProperty('--art', scale);
     root.style.setProperty('--scale', 1);
   } else {
-    scale = Math.min(1, w / DESIGN_W, window.innerHeight / DESIGN_H);
-    root.style.setProperty('--scale', scale);
+    scale = Math.min(w / DESIGN_W, window.innerHeight / DESIGN_H);   // 插畫依視窗高度縮放，左右補花鋪滿
+    root.style.setProperty('--art', scale);
+    root.style.setProperty('--scale', 1);
+    // 直立的平板等：插畫比視窗矮，上緣淡出
+    root.classList.toggle('art-short', DESIGN_H * scale < window.innerHeight - 2);
+    fillSides(Math.ceil((w / scale - DESIGN_W) / 2 / DESIGN_W));
   }
   update();
+}
+
+// 把花草複製到版面左右兩側；複製品沿用同一組變數，開合會同步
+const GARDEN = [...document.querySelectorAll('.art > svg, .art > div, .strip > svg')]
+  .filter((el) => el.style.left.endsWith('px') && !el.querySelector('[id^=pants]'));
+const BIG = GARDEN.filter((el) => (parseFloat(el.style.height) || 0) >= 570);
+let tiles = 0;
+
+function fillSides(needed) {
+  while (tiles < Math.min(needed, 3)) {
+    tiles++;
+    GARDEN.forEach((el) => {
+      const h = parseFloat(el.style.height) || 0;
+      // 封面角落的模糊前景花不複製
+      if (h && parseFloat(el.style.top) > 1200) return;
+      [-1, 1].forEach((side) => {
+        const copy = el.cloneNode(true);
+        copy.classList.add('side');
+        copy.setAttribute('aria-hidden', 'true');
+        const start = side * tiles * DESIGN_W;
+        copy.style.left = `${parseFloat(el.style.left) + start}px`;
+        if (h >= 570) {
+          // 大朵的花重新排位置、放低縮小，避免兩側和中間長得一樣，也讓出標語的位置
+          const k = BIG.indexOf(el);
+          const slot = (k * 3 + (side > 0 ? 5 : 2) + tiles) % BIG.length;
+          copy.style.left = `${start + (slot + .5) * DESIGN_W / BIG.length - parseFloat(el.style.width) / 2}px`;
+          copy.style.top = `${Math.max(520, parseFloat(el.style.top)) + 60 + ((k * 137 + (side > 0 ? 90 : 0)) % 220)}px`;
+          copy.style.scale = String(.78 + ((k * 7 + side + 8) % 5) * .05);
+        }
+        // 目錄底部的花以版面中線為縮放中心
+        if (el.closest('.strip')) copy.style.transformOrigin = `${540 - side * tiles * DESIGN_W}px 0`;
+        el.after(copy);
+      });
+    });
+  }
 }
 
 for (let i = 0; i < HUE_COUNT; i++) {

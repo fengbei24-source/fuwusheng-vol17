@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>服務聲 Vol.17</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;500&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/garden.css">
+<link rel="stylesheet" href="css/bouquet.css">
+</head>
+<body>
+<header class="top">
+  <a href="index.html#toc">← 目錄</a>
+  <div class="switch" role="group" aria-label="瀏覽方式">
+    <button type="button" data-view="garden" aria-pressed="true">花圃</button>
+    <button type="button" data-view="list" aria-pressed="false">清單</button>
+  </div>
+</header>
+<main class="guide">
+  <div class="intro">
+    <p class="en"></p>
+    <h1></h1>
+    <p class="lead"></p>
+  </div>
+  <ul id="bed" class="bed"></ul>
+  <ul id="list" class="list" hidden></ul>
+</main>
+<script src="js/flowers.js"></script>
+<script src="js/bouquet.js"></script>
+<script src="js/garden.js"></script>
+</body>
+</html>

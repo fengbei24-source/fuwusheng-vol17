@@ -1,0 +1,12 @@
+.bouquet-link { position: fixed; right: 16px; bottom: 16px; z-index: 20; padding: 12px 20px; background: #111; color: #fbf9f4; border-radius: 999px; font: 500 15px 'Noto Sans TC', sans-serif; text-decoration: none; }
+.pick { display: inline-block; margin-top: 12px; min-height: 44px; padding: 8px 16px; border: 1px solid #111; border-radius: 999px; background: none; color: #111; font: 400 13px 'Noto Sans TC', sans-serif; cursor: pointer; }
+.pick[aria-pressed="true"] { background: #111; color: #fbf9f4; }
+.fly { position: fixed; z-index: 30; pointer-events: none; }
+.fly svg { display: block; width: 100%; overflow: visible; }
+.bouquet-art svg { width: min(100%, 460px); margin-top: 24px; overflow: visible; }
+.bouquet-art .head { animation: bloom 1s calc(var(--i) * .12s) ease-out backwards; }
+.picked { list-style: none; max-width: 480px; margin: 40px auto 0; padding: 0; border-top: 1px solid #111; text-align: left; }
+.picked li { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #111; }
+.picked a { padding: 14px 0; text-decoration: none; font: 600 17px/1.6 'Noto Serif TC', serif; }
+.picked button { min-width: 44px; min-height: 44px; border: 0; background: none; font-size: 20px; cursor: pointer; }
+.save { min-height: 44px; margin-top: 16px; padding: 10px 28px; border: 0; border-radius: 999px; background: #111; color: #fbf9f4; font: 500 15px 'Noto Sans TC', sans-serif; cursor: pointer; }

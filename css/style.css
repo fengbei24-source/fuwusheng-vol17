@@ -123,3 +123,7 @@ a{color:#333}a:hover{color:#000}
            transform: scale(var(--art, 0.6)); transform-origin: 50% 0; overflow: visible !important; clip-path: inset(-100px -3000px 0); }
 }
 @media (max-width: 767px) { .side { display: none; } }
+
+/* 捲動流暢度：兩側補的花不搖曳；捲動時其他搖曳暫停 */
+.side { animation: none !important; }
+.scrolling .cover *, .scrolling .strip * { animation-play-state: paused !important; }

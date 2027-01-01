@@ -152,7 +152,7 @@ const CHAPTERS = [
     "role": "教授",
     "flower": "魚腥草",
     "latin": "HOUTTUYNIA",
-    "meaning": "花語待確認",
+    "meaning": "野生、白色的追憶",
     "shape": "houttuynia",
     "title": "王俊程老師的花語",
     "short": "認識這朵花",

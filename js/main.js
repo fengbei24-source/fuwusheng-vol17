@@ -29,6 +29,7 @@ function fit() {
     root.classList.toggle('art-short', DESIGN_H * scale < window.innerHeight - 2);
     fillSides(Math.ceil((w / scale - DESIGN_W) / 2 / DESIGN_W));
   }
+  collectParts();
   update();
 }
 
@@ -78,14 +79,36 @@ for (let i = 0; i < HUE_COUNT; i++) {
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 
+// 直接改每一朵花本身，而且只在數值有變時才改：比改整頁共用的 CSS 變數順很多
+const TOTAL = TOP_FLOWERS + STRIP_FLOWERS;
+let parts = [];
+let last = [];
+
+function collectParts() {
+  parts = Array.from({ length: TOTAL }, (_, i) => ({
+    open: [...document.querySelectorAll(`[data-open="${i}"]`)],
+    bud: [...document.querySelectorAll(`[data-bud="${i}"]`)],
+  }));
+  last = [];
+}
+
+// 先記下每朵花的花、花苞是哪個元素（兩側的複製品會一起帶著標記）
+document.querySelectorAll('[style*="var(--f"]').forEach((el) => {
+  const m = el.getAttribute('style').match(/var\(--f(\d+)-(os|bs)\)/);
+  if (!m) return;
+  el.dataset[m[2] === 'os' ? 'open' : 'bud'] = m[1];
+  el.style.transition = 'none';   // 開合跟著捲動走，過場動畫反而會拖慢、打架
+});
+
 function setFlower(i, o) {
   // o = 1 盛開、0 花苞。花先縮小、最後才消失；花苞接著出現，避免兩層同時半透明。
-  const oo = o >= 0.3 ? 1 : Math.max(0, (o - 0.12) / 0.18);
-  const bo = o >= 0.2 ? 0 : Math.min(1, (0.2 - o) / 0.14);
-  root.style.setProperty('--f' + i + '-os', (0.12 + 0.88 * o).toFixed(3));
-  root.style.setProperty('--f' + i + '-oo', oo.toFixed(3));
-  root.style.setProperty('--f' + i + '-bs', (0.45 + 0.55 * (1 - o)).toFixed(3));
-  root.style.setProperty('--f' + i + '-bo', bo.toFixed(3));
+  const v = Math.round(o * 100) / 100;
+  if (last[i] === v) return;
+  last[i] = v;
+  const oo = v >= 0.3 ? 1 : Math.max(0, (v - 0.12) / 0.18);
+  const bo = v >= 0.2 ? 0 : Math.min(1, (0.2 - v) / 0.14);
+  parts[i].open.forEach((el) => { el.style.transform = `scale(${(0.12 + 0.88 * v).toFixed(3)})`; el.style.opacity = oo.toFixed(3); });
+  parts[i].bud.forEach((el) => { el.style.transform = `scale(${(0.45 + 0.55 * (1 - v)).toFixed(3)})`; el.style.opacity = bo.toFixed(3); });
 }
 
 function update() {
@@ -93,7 +116,8 @@ function update() {
   const max = (document.documentElement.scrollHeight - window.innerHeight) / scale;
   const p = clamp(t / CLOSE_DISTANCE);                                // 封面收合進度
   const q = max > 0 ? clamp((t - (max - 520)) / 440) : 0;              // 底部開花進度
-  root.style.setProperty('--hint', Math.max(0, 1 - p * 4).toFixed(2));
+  const hint = document.querySelector('.hint');
+  if (hint) hint.style.opacity = Math.max(0, 1 - p * 4).toFixed(2);
   for (let i = 0; i < TOP_FLOWERS; i++) {
     const d = (i % 9) * 0.04;                                         // 每朵錯開一點，像接力
     setFlower(i, 1 - clamp((p - d) / 0.55));
@@ -104,7 +128,12 @@ function update() {
 }
 
 let ticking = false;
+let idle;
 window.addEventListener('scroll', () => {
+  // 捲動中先暫停花的搖曳，把效能留給開合
+  root.classList.add('scrolling');
+  clearTimeout(idle);
+  idle = setTimeout(() => root.classList.remove('scrolling'), 180);
   if (!ticking) { requestAnimationFrame(() => { update(); ticking = false; }); ticking = true; }
 }, { passive: true });
 window.addEventListener('resize', fit);

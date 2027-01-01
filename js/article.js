@@ -10,9 +10,9 @@ $('.bloom').innerHTML = flowerSVG(f.shape);
 $('.card-meaning').textContent = `${f.flower}｜${f.meaning}（暫定）`;
 $('h1').textContent = f.title;
 $('.person').textContent = `${f.person}｜${f.role}`;
-// 試作版：小標取自稿件；正式內文等受訪者確認後再放入
+// 有稿件的放全文，還沒有的先列小標
 const sections = f.sections.length ? f.sections : ['稿件整理中'];
-$('.body').innerHTML = sections.map((h) => `<h2>${h}</h2><p>（內文待確認後放入）</p>`).join('');
+$('.body').innerHTML = ARTICLES[f.id] || sections.map((h) => `<h2>${h}</h2><p>（內文整理中）</p>`).join('');
 $('.person').after(pickButton(f.id, () => $('.bloom .head')));
 if (f.gift) {
   $('.body').insertAdjacentHTML('afterend',

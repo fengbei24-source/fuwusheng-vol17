@@ -152,16 +152,20 @@ const CHAPTERS = [
     "role": "教授",
     "flower": "魚腥草",
     "latin": "HOUTTUYNIA",
-    "meaning": "野生、白色的追憶",
+    "meaning": "功能多樣，整株都可用",
     "shape": "houttuynia",
     "title": "王俊程老師的花語",
-    "short": "認識這朵花",
+    "short": "整株都可用",
     "sections": [
      "老師的專業",
      "分享一堂課",
      "希望一起工作的學生",
      "用花形容自己：魚腥草"
-    ]
+    ],
+    "gift": {
+     "flower": "大王花",
+     "shape": "rafflesia"
+    }
    },
    {
     "id": "chen-ct",
@@ -537,6 +541,7 @@ const RAW = {
   plum: () => petals(5, TEAR, '#f0a9ba') + petals(5, 'M0 0C-8-6-8-18 0-22 8-18 8-6 0 0Z', '#f6c8d2', 36) + dot(10) + ring(5, dot(3, '#c96f85', 0, -15)),
   osmanthus: () => [[-24, -22], [20, -30], [-2, -4], [-30, 16], [28, 10], [2, 30], [0, -40]].map(([x, y]) => floret(x, y, 4, -9, 8, 10, '#f5b73d', 4)).join(''),
   dandelion: () => ovals(16, -41, 9, 9, WHITE) + ovals(11, -28, 9, 9, '#efe4dd', 14) + ovals(6, -14, 10, 10, '#f3e9e4') + dot(10),
+  rafflesia: () => petals(5, 'M0 0C-40-8-40-52 0-54 40-52 40-8 0 0Z', '#c9574c') + ring(5, dot(4, '#eeb7a4', -9, -34) + dot(3, '#eeb7a4', 9, -42) + dot(3, '#eeb7a4', 6, -26)) + dot(19, '#8f3b38') + dot(12, '#b5655a') + ring(6, dot(2, '#f2cd66', 0, -7)),
   bud: () => `<path d="M0-46C26-28 30 2 0 22-30 2-26-28 0-46Z" fill="#e9b8b0"/><path d="M0-40C10-18 10 2 0 20-10 2-10-18 0-40Z" fill="#f3d3cc"/><path d="M-24-4C-22 30 22 30 24-4 10 14-10 14-24-4Z" fill="${LEAF}"/>`,
   bell: () => {
     const b = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0-22C18-22 20 0 24 20L12 14 0 24-12 14-24 20C-20 0-18-22 0-22Z" fill="#a7a3dd"/></g>`;

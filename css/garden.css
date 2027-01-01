@@ -93,3 +93,8 @@ body::after { content: ""; position: fixed; inset: 0; background: url(../assets/
 .gift-words p { margin: 0 0 12px; }
 .gift-sign { margin: 18px 0 0; text-align: right; font: 500 15px 'Noto Serif TC', serif; color: #6f675c; }
 @media (prefers-reduced-motion: reduce) { .gift-bloom, .gift-wreath { transition: none; } }
+/* 睡蓮沒有莖，收掉文章頁下方的空白 */
+.bloom svg.water { margin-bottom: -90px; }
+/* 薰衣草是長穗，由下往上長出來 */
+.bloom svg.spike .head { transform-box: fill-box; transform-origin: 50% 100%; animation: rise 1.8s ease-out backwards; }
+@keyframes rise { from { transform: scale(.5, .12); } }

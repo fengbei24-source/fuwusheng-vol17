@@ -107,6 +107,12 @@ function setFlower(i, o) {
   last[i] = v;
   const oo = v >= 0.3 ? 1 : Math.max(0, (v - 0.12) / 0.18);
   const bo = v >= 0.2 ? 0 : Math.min(1, (0.2 - v) / 0.14);
+  if (parts[i].open.some((el) => el.querySelector('[data-grow]'))) {
+    // 長穗的花（薰衣草）：從莖頂往上抽高，不旋轉、不換花苞
+    parts[i].open.forEach((el) => { el.style.transform = `scale(${(0.6 + 0.4 * v).toFixed(3)}, ${(0.28 + 0.72 * v).toFixed(3)})`; el.style.opacity = 1; });
+    parts[i].bud.forEach((el) => { el.style.opacity = 0; });
+    return;
+  }
   parts[i].open.forEach((el) => { el.style.transform = `scale(${(0.12 + 0.88 * v).toFixed(3)})`; el.style.opacity = oo.toFixed(3); });
   parts[i].bud.forEach((el) => { el.style.transform = `scale(${(0.45 + 0.55 * (1 - v)).toFixed(3)})`; el.style.opacity = bo.toFixed(3); });
 }

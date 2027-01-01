@@ -524,7 +524,7 @@ const RAW = {
   daisy: () => ovals(16, -30, 8, 22, WHITE) + dot(15),
   chamomile: () => ovals(14, -30, 9, 21, WHITE) + dot(17),
   gerbera: () => ovals(22, -32, 5, 20, '#ee7a72') + ovals(16, -20, 4, 13, '#f59a8c', 8) + dot(13),
-  lily: () => `<ellipse cy="28" rx="56" ry="17" fill="${LEAF}"/>` + petals(10, POINT, WHITE) + petals(8, 'M0 0C-11-10-9-27 0-35 9-27 11-10 0 0Z', '#f3e9e4', 18) + dot(11),
+  lily: () => `<path d="M0 28L-16 44C-36 42-56 36-56 28-56 19-31 11 0 11S56 19 56 28 31 45 0 45C-5 45-11 45-16 44Z" fill="${LEAF}"/>` + petals(10, POINT, WHITE) + petals(8, 'M0 0C-11-10-9-27 0-35 9-27 11-10 0 0Z', '#f3e9e4', 18) + dot(11),
   lotus: () => [-70, 70, -42, 42, -18, 18, 0].map((d) => `<path transform="translate(0 22) rotate(${d})" d="M0 0C-22-20-18-52 0-70 18-52 22-20 0 0Z" fill="${Math.abs(d) > 40 ? '#e7a0b4' : '#f0b8c8'}"/>`).join('') + `<ellipse cy="18" rx="16" ry="8" fill="${CORE}"/>`,
   camellia: () => ovals(6, -27, 22, 22, '#cf5a66') + ovals(5, -14, 16, 16, '#dc7680', 30) + dot(12),
   camelliaPink: () => ovals(6, -27, 22, 22, '#e6b3cd') + ovals(5, -14, 16, 16, '#eec6da', 30) + dot(12),
@@ -533,7 +533,7 @@ const RAW = {
   iris: () => petals(3, 'M0 0C-27-20-21-52 0-56 21-52 27-20 0 0Z', '#7f7cc8') + petals(3, 'M0 0C-13-14-11-34 0-40 11-34 13-14 0 0Z', '#aaa4e0', 60) + petals(3, 'M-3-6C-4-18-2-30 0-34 2-30 4-18 3-6Z', CORE),
   tulip: () => `<path d="M-36-38L-15-20 0-46 15-20 36-38C44 6 28 40 0 40-28 40-44 6-36-38Z" fill="#ee9a6a"/><path d="M0-46C18-24 18 18 0 40-18 18-18-24 0-46Z" fill="#f4b189"/>`,
   hydrangea: () => [[0, 0], [-26, -18], [26, -18], [-30, 16], [30, 16], [0, -34], [0, 32]].map(([x, y], i) => floret(x, y, 4, -10, 10, 12, i % 2 ? '#9bb3e0' : '#b7a6dd', 4, i * 17)).join(''),
-  lavender: () => `<path d="M-3 48V-48H3V48Z" fill="${LEAF}"/>` + [-48, -33, -18, -3, 12].map((y, i) => [-1, 1].map((d) => `<ellipse cx="${d * (8 + i)}" cy="${y + (d > 0 ? 5 : 0)}" rx="8" ry="12" fill="${d > 0 ? '#b3a7dd' : '#9d8fcf'}" transform="rotate(${d * 26} ${d * (8 + i)} ${y})"/>`).join('')).join('') + `<ellipse cy="-56" rx="7" ry="10" fill="#9d8fcf"/>`,
+  lavender: () => `<path d="M0 22V-48" stroke="#6f9a5b" stroke-width="5" fill="none"/>` + [-48, -33, -18, -3, 12].map((y, i) => [-1, 1].map((d) => `<ellipse cx="${d * (8 + i)}" cy="${y + (d > 0 ? 5 : 0)}" rx="8" ry="12" fill="${d > 0 ? '#b3a7dd' : '#9d8fcf'}" transform="rotate(${d * 26} ${d * (8 + i)} ${y})"/>`).join('')).join('') + `<ellipse cy="-56" rx="7" ry="10" fill="#9d8fcf"/>`,
   breath: () => `<path d="M0 48L-28-18M0 48L27-22M0 48L-2-34M0 48L-34 14M0 48L33 12M0 48V4" stroke="${LEAF}" stroke-width="3" fill="none"/>` + [[-28, -22], [27, -26], [-2, -38], [-34, 12], [33, 10], [1, 0]].map(([x, y]) => floret(x, y, 5, -8, 8, 9, WHITE, 5)).join(''),
   gardenia: () => petals(6, 'M0 0C-30-14-26-48 0-54 26-48 30-14 0 0Z', WHITE) + petals(5, 'M0 0C-18-8-16-30 0-34 16-30 18-8 0 0Z', '#f3e9e4', 30) + dot(9),
   houttuynia: () => petals(4, 'M0 0C-26-12-24-46 0-52 24-46 26-12 0 0Z', WHITE) + `<rect x="-9" y="-36" width="18" height="42" rx="9" fill="${CORE}"/>` + [-27, -17, -7].map((y) => dot(3, '#d9ae45', -3, y) + dot(3, '#d9ae45', 4, y + 5)).join(''),
@@ -571,7 +571,15 @@ const HEADS = Object.fromEntries(Object.entries(RAW).map(([name, draw]) => [name
 
 // 回傳一朵花（含莖）的 SVG
 function flowerSVG(shape) {
-  return `<svg viewBox="-70 -70 140 220" aria-hidden="true">
+  // 睡蓮貼著水面，不畫莖
+  if (shape === 'lily') {
+    return `<svg class="water" viewBox="-70 -70 140 220" aria-hidden="true">
+    <ellipse cy="36" rx="68" ry="19" fill="#e6efee"/>
+    <ellipse cy="33" rx="61" ry="15" fill="#d9e8e8"/>
+    <g class="head">${HEADS[shape]()}</g>
+  </svg>`;
+  }
+  return `<svg${shape === 'lavender' ? ' class="spike"' : ''} viewBox="-70 -70 140 220" aria-hidden="true">
     <path d="M0 20C-6 60 6 100 0 150" stroke="#6f9a5b" stroke-width="5" fill="none"/>
     <path d="M0 106C18 74 44 72 56 76 46 98 24 108 0 106Z" fill="#7fa66b"/>
     <g class="head">${HEADS[shape]()}</g>

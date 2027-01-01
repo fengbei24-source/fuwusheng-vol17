@@ -33,9 +33,10 @@ function fit() {
 }
 
 // 把花草複製到版面左右兩側；複製品沿用同一組變數，開合會同步
-const GARDEN = [...document.querySelectorAll('.art > svg, .art > div, .strip > svg')]
+const GARDEN = [...document.querySelectorAll('.art > svg, .art > div, .strip > svg, .strip > div')]
   .filter((el) => el.style.left.endsWith('px') && !el.querySelector('[id^=pants]'));
 const BIG = GARDEN.filter((el) => (parseFloat(el.style.height) || 0) >= 570);
+const STRIP = GARDEN.filter((el) => el.matches('.strip > div'));
 let tiles = 0;
 
 function fillSides(needed) {
@@ -59,8 +60,12 @@ function fillSides(needed) {
           copy.style.top = `${Math.max(520, parseFloat(el.style.top)) + 60 + ((k * 137 + (side > 0 ? 90 : 0)) % 220)}px`;
           copy.style.scale = String(.78 + ((k * 7 + side + 8) % 5) * .05);
         }
-        // 目錄底部的花以版面中線為縮放中心
-        if (el.closest('.strip')) copy.style.transformOrigin = `${540 - side * tiles * DESIGN_W}px 0`;
+        // 目錄底部的花換個順序排，兩側才不會和中間一模一樣
+        const n = STRIP.indexOf(el);
+        if (n >= 0) {
+          const other = STRIP[(n + 3 * tiles + (side > 0 ? 0 : 2)) % STRIP.length];
+          copy.style.left = `${start + parseFloat(other.style.left)}px`;
+        }
         el.after(copy);
       });
     });

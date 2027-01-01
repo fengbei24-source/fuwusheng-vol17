@@ -112,13 +112,14 @@ a{color:#333}a:hover{color:#000}
   .hint { bottom: 14px !important; font-size: 12px !important; }
   .spacer { height: calc(700px * var(--art, 0.6)) !important; }
 
-  .toc { min-height: 100vh !important; padding: 72px max(40px, 50% - 440px) 0 !important; }
+  .toc { display: flow-root; min-height: 100vh !important; padding: 72px max(40px, 50% - 440px) 0 !important; }
   .toc h2 { margin: 8px 0 32px !important; font-size: 56px !important; }
   .toc li { padding-top: 20px !important; padding-bottom: 20px !important; }
   .toc li span:nth-child(2) { font-size: 28px !important; }
   .toc li span:nth-child(3) { font-size: 20px !important; }
   .toc ul + p { margin-top: 80px !important; font-size: 24px !important; }
-  .strip { width: 100vw; height: calc(460px * var(--art, 0.6)) !important; margin: 24px calc(50% - 50vw) 0 !important; }
-  .strip > svg { margin-left: calc(50vw - 540px); transform: scale(var(--art, 0.6)); transform-origin: 540px 0; overflow: visible; }
+  /* 底部花圃整塊（草和花）依 --art 縮放、置中，左右超出的部分照樣顯示 */
+  .strip { width: 1080px; margin: 24px 0 calc(460px * (var(--art, 0.6) - 1)) calc(50% - 540px) !important;
+           transform: scale(var(--art, 0.6)); transform-origin: 50% 0; overflow: visible !important; clip-path: inset(-100px -3000px 0); }
 }
 @media (max-width: 767px) { .side { display: none; } }

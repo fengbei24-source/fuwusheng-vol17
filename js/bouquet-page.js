@@ -22,7 +22,7 @@ function fillers(rx, ry) {
     const a = i * 2.39996 + 1.2;
     const x = r * Math.cos(a) * rx;
     const y = -232 + r * Math.sin(a) * ry;
-    return `<g transform="translate(${x} ${y})"><path d="M0 0L${-x * .2} 60" stroke="#86ad70" stroke-width="1.5"/>${ring(5, `<circle cy="-5" r="4.5" fill="${i % 3 ? '#fffdf6' : '#f6d9a0'}" stroke="#d8d3bd" stroke-width=".8"/>`)}<circle r="2.5" fill="#d9b44a"/></g>`;
+    return `<g transform="translate(${x} ${y})"><path d="M0 0L${-x * .2} 60" stroke="#86ad70" stroke-width="1.5"/>${ring(5, `<circle cy="-5" r="4.5" fill="${i % 3 ? '#f1e8e2' : '#f6d9a0'}"/>`)}<circle r="2.5" fill="#d9b44a"/></g>`;
   }).join('');
 }
 

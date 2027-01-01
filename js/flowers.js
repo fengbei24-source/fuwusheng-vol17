@@ -504,40 +504,65 @@ function ring(n, draw) {
   return Array.from({ length: n }, (_, i) => `<g transform="rotate(${(360 / n) * i})">${draw}</g>`).join('');
 }
 
-const HEADS = {
-  houttuynia: () => `${[0,90,180,270].map((d) => `<path transform="rotate(${d})" d="M0 0C-24-12-22-46 0-52 22-46 24-12 0 0Z" fill="#fffefa" stroke="#cfd5bd"/>`).join('')}<rect x="-8" y="-34" width="16" height="40" rx="8" fill="#d8cf5c"/>${[-27,-19,-11,-3].map((y) => `<circle cx="-3" cy="${y}" r="2.5" fill="#a9a136"/><circle cx="4" cy="${y + 4}" r="2.5" fill="#a9a136"/>`).join('')}`,
-  snowdrop: () => `<path d="M0 30C-2-20 4-48 22-40" stroke="#6f9a5b" stroke-width="4" fill="none"/><g transform="translate(22 -38)"><circle cy="4" r="7" fill="#7fa66b"/><path d="M-4 6C-28 14-30 38-18 44-8 36-2 22-4 6ZM4 6C28 14 30 38 18 44 8 36 2 22 4 6ZM-8 8C-12 28-6 44 0 46 6 44 12 28 8 8Z" fill="#fffefa" stroke="#c9d3c4"/></g>`,
-  plum: () => `${ring(5, '<circle cy="-26" r="20" fill="#f4b8c4" stroke="#dc8ea0"/>')}${ring(10, '<path d="M0 0V-20" stroke="#b8566d" stroke-width="1.5"/><circle cy="-21" r="2.5" fill="#f2c94c"/>')}<circle r="6" fill="#b8566d"/>`,
-  osmanthus: () => [[-22,-24],[20,-30],[-2,-4],[-30,10],[28,6],[4,24],[0,-44]].map(([x, y]) => `<g transform="translate(${x} ${y})">${ring(4, '<ellipse cy="-9" rx="6" ry="9" fill="#f5b73d"/>')}<circle r="3" fill="#d98a1c"/></g>`).join(''),
-  gerbera: () => `${ring(24, '<ellipse cy="-34" rx="4.5" ry="20" fill="#ee6f6a"/>')}<g transform="rotate(7)">${ring(18, '<ellipse cy="-22" rx="3.5" ry="12" fill="#f59a8c"/>')}</g><circle r="13" fill="#f2c233"/><circle r="6" fill="#7a4a22"/>`,
-  lotus: () => `${[-70,70,-42,42,-18,18,0].map((d) => `<path transform="translate(0 20) rotate(${d})" d="M0 0C-22-20-18-52 0-70 18-52 22-20 0 0Z" fill="${Math.abs(d) > 40 ? '#e7a0b4' : '#f3c0ce'}" stroke="#d98ca3"/>`).join('')}<ellipse cy="16" rx="16" ry="8" fill="#ecd06a"/>`,
-  camellia: () => `${ring(6, '<circle cy="-26" r="22" fill="#c8434f"/>')}<g transform="rotate(30)">${ring(5, '<circle cy="-14" r="16" fill="#dc6670"/>')}</g><circle r="11" fill="#f2cd55"/>`,
-  camelliaPink: () => `${ring(6, '<circle cy="-26" r="22" fill="#e6b3cd"/>')}<g transform="rotate(30)">${ring(5, '<circle cy="-14" r="16" fill="#f1cfe0"/>')}</g><circle r="11" fill="#f2cd55"/>`,
-  hibiscus: () => `${ring(5, '<path d="M0 0C-36-18-34-56 0-52 34-56 36-18 0 0Z" fill="#a983c6"/>')}<circle r="12" fill="#6e3f8f"/><path d="M0 0L14-30" stroke="#f6e7a8" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="-32" r="5" fill="#f2cd55"/>`,
-  calendula: () => `${ring(18, '<ellipse cy="-32" rx="7" ry="20" fill="#f28c28"/>')}<g transform="rotate(10)">${ring(14, '<ellipse cy="-20" rx="6" ry="14" fill="#f7a93b"/>')}</g><circle r="12" fill="#c9661a"/>`,
-  chamomile: () => `${ring(14, '<ellipse cy="-30" rx="8" ry="22" fill="#fffefa" stroke="#cfd1c0"/>')}<circle r="17" fill="#f2c233"/><circle r="9" fill="#e0a91f"/>`,
-  bud: () => `<path d="M0-46C26-28 30 2 0 22-30 2-26-28 0-46Z" fill="#e9b8b0"/><path d="M0-40C10-18 10 2 0 20-10 2-10-18 0-40Z" fill="#f3d3cc"/><path d="M-24-4C-22 26 22 26 24-4 10 14-10 14-24-4Z" fill="#6f9a5b"/>`,
-  sunflower: () => `${ring(16, '<path d="M0 0C-12-22-9-46 0-56 9-46 12-22 0 0Z" fill="#f2bd3a"/>')}<circle r="24" fill="#8a5a2b"/><circle r="14" fill="#6d4420"/>`,
-  rose: () => `<path d="M0-44C30-40 40-6 24 14 10 32-10 32-24 14-40-6-30-40 0-44Z" fill="#d9707a"/><path d="M-18-20C-4-40 22-32 20-10 18 8-12 10-12-8-12-22 8-22 8-10" stroke="#f3b7bd" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-26 10C-18 34 18 34 26 10 10 22-10 22-26 10Z" fill="#6f9a5b"/>`,
-  dandelion: () => `${ring(20, '<path d="M0 0V-44" stroke="#b9bca8" stroke-width="1.5"/><circle cy="-48" r="6" fill="#fffefa" stroke="#cfd1c0"/>')}<g transform="rotate(9)">${ring(12, '<path d="M0 0V-26" stroke="#b9bca8"/><circle cy="-29" r="4" fill="#fffefa" stroke="#cfd1c0"/>')}</g><circle r="7" fill="#b7a46a"/>`,
-  tulip: () => `<path d="M-34-40L-14-20 0-46 14-20 34-40C42 0 26 30 0 30-26 30-42 0-34-40Z" fill="#ee9a6a"/><path d="M0-46C16-26 16 10 0 30-16 10-16-26 0-46Z" fill="#f6bd93"/>`,
-  hydrangea: () => [[0,0],[-26,-18],[26,-18],[-30,14],[30,14],[0,-34],[0,30]].map(([x, y], i) => `<g transform="translate(${x} ${y}) rotate(${i * 17})">${ring(4, `<ellipse cy="-10" rx="9" ry="11" fill="${i % 2 ? '#9bb3e0' : '#b7a6dd'}"/>`)}<circle r="3" fill="#fff"/></g>`).join(''),
-  lavender: () => `<path d="M0 30V-56" stroke="#6f9a5b" stroke-width="4"/>${[-54,-40,-26,-12,2,16].map((y, i) => `<ellipse cx="${-7 - i}" cy="${y}" rx="7" ry="11" fill="#9d8fcf" transform="rotate(-24 ${-7 - i} ${y})"/><ellipse cx="${7 + i}" cy="${y + 5}" rx="7" ry="11" fill="#b3a7dd" transform="rotate(24 ${7 + i} ${y + 5})"/>`).join('')}`,
-  breath: () => [[0,-44],[-30,-28],[28,-32],[-40,4],[40,0],[-14,-14],[14,-6],[2,16]].map(([x, y]) => `<path d="M0 34L${x} ${y}" stroke="#86ad70" stroke-width="2"/><g transform="translate(${x} ${y})">${ring(5, '<circle cy="-6" r="6" fill="#fffefa" stroke="#cfd1c0"/>')}<circle r="3" fill="#e6d27a"/></g>`).join(''),
-  gardenia: () => `${ring(6, '<path d="M0 0C-30-14-26-48 0-54 26-48 30-14 0 0Z" fill="#fffdf3" stroke="#dcd8c4"/>')}<g transform="rotate(30)">${ring(5, '<path d="M0 0C-18-8-16-30 0-34 16-30 18-8 0 0Z" fill="#fff" stroke="#e2dec9"/>')}</g><circle r="8" fill="#ecd98a"/>`,
-  iris: () => `${ring(3, '<path d="M0 0C-26-20-20-52 0-58 20-52 26-20 0 0Z" fill="#6f6fc0"/><path d="M0-8V-34" stroke="#f2c94c" stroke-width="5" stroke-linecap="round"/>')}<g transform="rotate(60)">${ring(3, '<path d="M0 0C-12-14-10-36 0-42 10-36 12-14 0 0Z" fill="#a5a0e0"/>')}</g>`,
-  lily: () => `<ellipse cy="26" rx="62" ry="20" fill="#7fa66b"/>
-    ${ring(10, '<path d="M0 0C-16-18-12-44 0-56 12-44 16-18 0 0Z" fill="#fdfcf7" stroke="#d9dccb"/>')}
-    <g transform="rotate(18)">${ring(8, '<path d="M0 0C-11-12-9-28 0-36 9-28 11-12 0 0Z" fill="#fff" stroke="#e2e2d2"/>')}</g>
-    <circle r="11" fill="#f2c94c"/>`,
-  glory: () => `<path d="M0-52C20-56 48-40 50-18 64 0 46 36 24 40 12 58-22 54-32 40-56 32-62-2-46-18-46-42-18-56 0-52Z" fill="#8f8fd8"/>
-    ${ring(5, '<path d="M-4 0L0-50 4 0Z" fill="#c9c6f0"/>')}<circle r="15" fill="#fbf7ff"/><circle r="5" fill="#f2c94c"/>`,
-  daisy: () => `${ring(18, '<ellipse cy="-33" rx="8" ry="24" fill="#fffefa" stroke="#dcd8c8"/>')}<circle r="17" fill="#f2c94c"/><circle r="9" fill="#dfa92f"/>`,
+// 花頭畫法：只用色塊，不加外框線和陰影；漸層由 soften() 統一套上
+const CORE = '#f2cd66';    // 花心
+const WHITE = '#e9dcd6';   // 白花的花瓣邊緣色（中心會亮起來）
+const LEAF = '#7fa66b';
+const petals = (n, path, color, turn = 0) => `<g transform="rotate(${turn})">${ring(n, `<path d="${path}" fill="${color}"/>`)}</g>`;
+const ovals = (n, cy, rx, ry, color, turn = 0) => `<g transform="rotate(${turn})">${ring(n, `<ellipse cy="${cy}" rx="${rx}" ry="${ry}" fill="${color}"/>`)}</g>`;
+const dot = (r, color = CORE, x = 0, y = 0) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
+const floret = (x, y, n, cy, rx, ry, color, core, turn = 0) => `<g transform="translate(${x} ${y})">${ovals(n, cy, rx, ry, color, turn)}${dot(core)}</g>`;
+const TEAR = 'M0 0C-22-14-22-46 0-52 22-46 22-14 0 0Z';
+const POINT = 'M0 0C-14-16-12-40 0-52 12-40 14-16 0 0Z';
+
+const RAW = {
+  sunflower: () => petals(16, POINT, '#f2bd3a') + dot(23, '#b07b45') + dot(12, '#96653a'),
+  daisy: () => ovals(16, -30, 8, 22, WHITE) + dot(15),
+  chamomile: () => ovals(14, -30, 9, 21, WHITE) + dot(17),
+  gerbera: () => ovals(22, -32, 5, 20, '#ee7a72') + ovals(16, -20, 4, 13, '#f59a8c', 8) + dot(13),
+  lily: () => `<ellipse cy="28" rx="56" ry="17" fill="${LEAF}"/>` + petals(10, POINT, WHITE) + petals(8, 'M0 0C-11-10-9-27 0-35 9-27 11-10 0 0Z', '#f3e9e4', 18) + dot(11),
+  lotus: () => [-70, 70, -42, 42, -18, 18, 0].map((d) => `<path transform="translate(0 22) rotate(${d})" d="M0 0C-22-20-18-52 0-70 18-52 22-20 0 0Z" fill="${Math.abs(d) > 40 ? '#e7a0b4' : '#f0b8c8'}"/>`).join('') + `<ellipse cy="18" rx="16" ry="8" fill="${CORE}"/>`,
+  camellia: () => ovals(6, -27, 22, 22, '#cf5a66') + ovals(5, -14, 16, 16, '#dc7680', 30) + dot(12),
+  camelliaPink: () => ovals(6, -27, 22, 22, '#e6b3cd') + ovals(5, -14, 16, 16, '#eec6da', 30) + dot(12),
+  rose: () => `<path d="M-30 10C-22 40 22 40 30 10 10 24-10 24-30 10Z" fill="${LEAF}"/>` + ovals(5, -24, 24, 22, '#d9707a') + ovals(5, -14, 16, 15, '#e28d96', 36) + ovals(3, -7, 10, 9, '#d9707a') + dot(7, '#e9a5ac'),
+  hibiscus: () => petals(5, 'M0 0C-38-18-34-56 0-50 34-56 38-18 0 0Z', '#a983c6') + dot(12, '#8a62ad') + `<path d="M-3 0L11-30 17-28 3 2Z" fill="${CORE}"/>` + dot(6, CORE, 15, -31),
+  iris: () => petals(3, 'M0 0C-27-20-21-52 0-56 21-52 27-20 0 0Z', '#7f7cc8') + petals(3, 'M0 0C-13-14-11-34 0-40 11-34 13-14 0 0Z', '#aaa4e0', 60) + petals(3, 'M-3-6C-4-18-2-30 0-34 2-30 4-18 3-6Z', CORE),
+  tulip: () => `<path d="M-36-38L-15-20 0-46 15-20 36-38C44 6 28 40 0 40-28 40-44 6-36-38Z" fill="#ee9a6a"/><path d="M0-46C18-24 18 18 0 40-18 18-18-24 0-46Z" fill="#f4b189"/>`,
+  hydrangea: () => [[0, 0], [-26, -18], [26, -18], [-30, 16], [30, 16], [0, -34], [0, 32]].map(([x, y], i) => floret(x, y, 4, -10, 10, 12, i % 2 ? '#9bb3e0' : '#b7a6dd', 4, i * 17)).join(''),
+  lavender: () => `<path d="M-3 48V-48H3V48Z" fill="${LEAF}"/>` + [-48, -33, -18, -3, 12].map((y, i) => [-1, 1].map((d) => `<ellipse cx="${d * (8 + i)}" cy="${y + (d > 0 ? 5 : 0)}" rx="8" ry="12" fill="${d > 0 ? '#b3a7dd' : '#9d8fcf'}" transform="rotate(${d * 26} ${d * (8 + i)} ${y})"/>`).join('')).join('') + `<ellipse cy="-56" rx="7" ry="10" fill="#9d8fcf"/>`,
+  breath: () => `<path d="M0 48L-28-18M0 48L27-22M0 48L-2-34M0 48L-34 14M0 48L33 12M0 48V4" stroke="${LEAF}" stroke-width="3" fill="none"/>` + [[-28, -22], [27, -26], [-2, -38], [-34, 12], [33, 10], [1, 0]].map(([x, y]) => floret(x, y, 5, -8, 8, 9, WHITE, 5)).join(''),
+  gardenia: () => petals(6, 'M0 0C-30-14-26-48 0-54 26-48 30-14 0 0Z', WHITE) + petals(5, 'M0 0C-18-8-16-30 0-34 16-30 18-8 0 0Z', '#f3e9e4', 30) + dot(9),
+  houttuynia: () => petals(4, 'M0 0C-26-12-24-46 0-52 24-46 26-12 0 0Z', WHITE) + `<rect x="-9" y="-36" width="18" height="42" rx="9" fill="${CORE}"/>` + [-27, -17, -7].map((y) => dot(3, '#d9ae45', -3, y) + dot(3, '#d9ae45', 4, y + 5)).join(''),
+  snowdrop: () => `<path d="M-3 48C-6 0 0-44 20-44 28-44 30-36 28-30L22-30C23-36 22-38 19-38 6-38 0 0 3 48Z" fill="${LEAF}"/><g transform="translate(24 -30)">` + [[-34, '#e9dcd6'], [34, '#e9dcd6'], [0, '#f3e9e4']].map(([r, c]) => `<path transform="rotate(${r})" d="M0 0C-18 10-18 38 0 48 18 38 18 10 0 0Z" fill="${c}"/>`).join('') + `${dot(9, LEAF, 0, 4)}</g>`,
+  plum: () => petals(5, TEAR, '#f0a9ba') + petals(5, 'M0 0C-8-6-8-18 0-22 8-18 8-6 0 0Z', '#f6c8d2', 36) + dot(10) + ring(5, dot(3, '#c96f85', 0, -15)),
+  osmanthus: () => [[-24, -22], [20, -30], [-2, -4], [-30, 16], [28, 10], [2, 30], [0, -40]].map(([x, y]) => floret(x, y, 4, -9, 8, 10, '#f5b73d', 4)).join(''),
+  dandelion: () => ovals(16, -41, 9, 9, WHITE) + ovals(11, -28, 9, 9, '#efe4dd', 14) + ovals(6, -14, 10, 10, '#f3e9e4') + dot(10),
+  bud: () => `<path d="M0-46C26-28 30 2 0 22-30 2-26-28 0-46Z" fill="#e9b8b0"/><path d="M0-40C10-18 10 2 0 20-10 2-10-18 0-40Z" fill="#f3d3cc"/><path d="M-24-4C-22 30 22 30 24-4 10 14-10 14-24-4Z" fill="${LEAF}"/>`,
   bell: () => {
-    const b = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0-22C18-22 20 0 24 20L12 14 0 24-12 14-24 20C-20 0-18-22 0-22Z" fill="#a7a3dd"/><path d="M-6-14C-12-4-10 8-12 12" stroke="#d6d3f4" stroke-width="4" fill="none"/></g>`;
-    return `<path d="M0 40C-4 0-6-30 14-48M-2 0C-18-20-34-14-36 0M0 10C18-8 36 0 36 12" stroke="#6f9a5b" stroke-width="4" fill="none"/>${b(16, -30, 8)}${b(-34, 16, 10)}${b(34, 28, -10)}`;
+    const b = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0-22C18-22 20 0 24 20L12 14 0 24-12 14-24 20C-20 0-18-22 0-22Z" fill="#a7a3dd"/></g>`;
+    return `<path d="M0 48C-4 0-6-30 14-48M-2 0C-18-20-34-14-36 0M0 10C18-8 36 0 36 12" stroke="${LEAF}" stroke-width="4" fill="none"/>${b(16, -30, 8)}${b(-34, 16, 10)}${b(34, 28, -10)}`;
   },
 };
+
+const lighten = (hex, t = .42) => '#' + [1, 3, 5].map((i) => {
+  const v = parseInt(hex.slice(i, i + 2), 16);
+  return Math.round(v + (255 - v) * t).toString(16).padStart(2, '0');
+}).join('');
+
+// 每個色塊套同一種柔和漸層；tone 可以把顏色換成指定色系
+function soften(markup, uid, tone = (c) => c) {
+  const defs = new Map();
+  const body = markup.replace(/fill="(#[0-9a-f]{6})"/g, (m, hex) => {
+    const c = tone(hex);
+    const id = `${uid}-${c.slice(1)}`;
+    defs.set(id, `<radialGradient id="${id}" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="${lighten(c)}"/><stop offset="1" stop-color="${c}"/></radialGradient>`);
+    return `fill="url(#${id})"`;
+  });
+  return `<defs>${[...defs.values()].join('')}</defs>${body}`;
+}
+
+let paintCount = 0;
+const HEADS = Object.fromEntries(Object.entries(RAW).map(([name, draw]) => [name, () => soften(draw(), `p${++paintCount}`)]));
 
 // 回傳一朵花（含莖）的 SVG
 function flowerSVG(shape) {

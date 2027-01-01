@@ -1,0 +1,67 @@
+/* 服務聲 Vol.17「花語」— 樣式
+ * 版面以 1080 × 1350 的直式海報為基準，main.js 會依視窗大小等比縮放。
+ * 每朵花的開合由 --fN-os / --fN-oo（花的縮放、透明度）與 --fN-bs / --fN-bo（花苞）控制，數值由 main.js 依捲動位置寫入。
+ */
+:root {
+  --grain: 0.45;   /* 顆粒強度 0–1 */
+  --speed: 1;      /* 動畫速度倍率，2 = 兩倍快 */
+  --hint: 1;
+  --h0: 0deg;
+  --h1: 0deg;
+  --h2: 0deg;
+  --h3: 0deg;
+  --h4: 0deg;
+  --h5: 0deg;
+  --h6: 0deg;
+  --h7: 0deg;
+  --h8: 0deg;
+  --h9: 0deg;
+  --f0-os: 1; --f0-oo: 1; --f0-bs: 0.45; --f0-bo: 0;
+  --f1-os: 1; --f1-oo: 1; --f1-bs: 0.45; --f1-bo: 0;
+  --f2-os: 1; --f2-oo: 1; --f2-bs: 0.45; --f2-bo: 0;
+  --f3-os: 1; --f3-oo: 1; --f3-bs: 0.45; --f3-bo: 0;
+  --f4-os: 1; --f4-oo: 1; --f4-bs: 0.45; --f4-bo: 0;
+  --f5-os: 1; --f5-oo: 1; --f5-bs: 0.45; --f5-bo: 0;
+  --f6-os: 1; --f6-oo: 1; --f6-bs: 0.45; --f6-bo: 0;
+  --f7-os: 1; --f7-oo: 1; --f7-bs: 0.45; --f7-bo: 0;
+  --f8-os: 1; --f8-oo: 1; --f8-bs: 0.45; --f8-bo: 0;
+  --f9-os: 1; --f9-oo: 1; --f9-bs: 0.45; --f9-bo: 0;
+  --f10-os: 1; --f10-oo: 1; --f10-bs: 0.45; --f10-bo: 0;
+  --f11-os: 1; --f11-oo: 1; --f11-bs: 0.45; --f11-bo: 0;
+  --f12-os: 1; --f12-oo: 1; --f12-bs: 0.45; --f12-bo: 0;
+  --f13-os: 1; --f13-oo: 1; --f13-bs: 0.45; --f13-bo: 0;
+  --f14-os: 1; --f14-oo: 1; --f14-bs: 0.45; --f14-bo: 0;
+  --f15-os: 1; --f15-oo: 1; --f15-bs: 0.45; --f15-bo: 0;
+  --f16-os: 1; --f16-oo: 1; --f16-bs: 0.45; --f16-bo: 0;
+  --f17-os: 1; --f17-oo: 1; --f17-bs: 0.45; --f17-bo: 0;
+  --f18-os: 1; --f18-oo: 1; --f18-bs: 0.45; --f18-bo: 0;
+  --f19-os: 1; --f19-oo: 1; --f19-bs: 0.45; --f19-bo: 0;
+  --f20-os: 1; --f20-oo: 1; --f20-bs: 0.45; --f20-bo: 0;
+  --f21-os: 1; --f21-oo: 1; --f21-bs: 0.45; --f21-bo: 0;
+  --f22-os: 1; --f22-oo: 1; --f22-bs: 0.45; --f22-bo: 0;
+  --f23-os: 1; --f23-oo: 1; --f23-bs: 0.45; --f23-bo: 0;
+  --f24-os: 1; --f24-oo: 1; --f24-bs: 0.45; --f24-bo: 0;
+  --f25-os: 1; --f25-oo: 1; --f25-bs: 0.45; --f25-bo: 0;
+  --f26-os: 0.12; --f26-oo: 0; --f26-bs: 1; --f26-bo: 1;
+  --f27-os: 0.12; --f27-oo: 0; --f27-bs: 1; --f27-bo: 1;
+  --f28-os: 0.12; --f28-oo: 0; --f28-bs: 1; --f28-bo: 1;
+  --f29-os: 0.12; --f29-oo: 0; --f29-bs: 1; --f29-bo: 1;
+  --f30-os: 0.12; --f30-oo: 0; --f30-bs: 1; --f30-bo: 1;
+  --f31-os: 0.12; --f31-oo: 0; --f31-bs: 1; --f31-bo: 1;
+  --f32-os: 0.12; --f32-oo: 0; --f32-bs: 1; --f32-bo: 1;
+  --f33-os: 0.12; --f33-oo: 0; --f33-bs: 1; --f33-bo: 1;
+}
+
+html, body { margin: 0; background: #ebe8e0; }
+#page { width: 1080px; margin: 0 auto; zoom: var(--scale, 1); }
+body{margin:0}
+a{color:#333}a:hover{color:#000}
+.grain{background-image:url(../assets/grain.png);background-size:320px 320px}
+
+@keyframes hueA{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(26deg)}}
+@keyframes hueB{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(-22deg)}}
+@keyframes breathe{0%{transform:scale(0.94) rotate(-3deg)}100%{transform:scale(1.07) rotate(4deg)}}
+@keyframes sway{0%{transform:translate(-2%,1%)}100%{transform:translate(3%,-2%)}}
+@keyframes sway{0%{transform:rotate(-1.6deg)}100%{transform:rotate(1.8deg)}}
+@keyframes fog{0%{transform:translateX(-7%)}100%{transform:translateX(7%)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}

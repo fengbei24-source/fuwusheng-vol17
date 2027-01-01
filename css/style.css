@@ -147,3 +147,30 @@ a{color:#333}a:hover{color:#000}
   .art > div:has([data-open]), .art > svg { filter: none !important; }
   [data-open], [data-bud] { will-change: transform, opacity; }
 }
+
+/* 目錄每一欄的解說 */
+.toc li .toc-desc { grid-column: 2 / -1; margin-top: 6px; font: 400 15px/1.7 'Noto Sans TC', sans-serif; color: #6f675c; }
+
+@media (max-width: 767px) { .mast-name { display: block; text-align: center; } }
+
+/* 封面標題：兩行英文把「花語」夾在中間 */
+.title { position: absolute; left: 0; right: 0; bottom: 82px; z-index: 2; margin: 0; display: flex; flex-direction: column; align-items: center; color: #f0d98c; pointer-events: none; }
+.title-en { display: contents; }
+.title-en > span { white-space: nowrap; font: italic 400 160px/.82 'Instrument Serif', serif; text-shadow: 3px 4px 2px rgba(51, 80, 47, .75), 0 0 22px rgba(51, 80, 47, .35); }
+.title-en > span:last-child { order: 2; }
+.title-zh { order: 1; position: relative; z-index: 1; margin: -20px 0; color: #33502f; }
+.title-zh svg { display: block; width: 210px; overflow: visible; }
+@media (max-width: 767px) {
+  .title-en > span { font-size: 172px; }
+  .title-zh { margin: -22px 0; }
+  .title-zh svg { width: 200px; }
+}
+
+/* 手機：標題後面的草調淡，再墊一層米白霧，字才清楚（不用模糊濾鏡，才不會變卡） */
+@media (max-width: 767px) {
+  .art > svg.grass { opacity: .3 !important; }
+  .title::before { content: ''; position: absolute; z-index: -1; inset: -70px 90px -50px; background: radial-gradient(closest-side, rgba(251, 249, 244, .96), rgba(251, 249, 244, .88) 55%, rgba(251, 249, 244, 0)); }
+}
+@media (min-width: 768px) {
+  .title::before { content: ''; position: absolute; z-index: -1; inset: -70px 190px -50px; background: radial-gradient(closest-side, rgba(251, 249, 244, .95), rgba(251, 249, 244, .85) 55%, rgba(251, 249, 244, 0)); }
+}

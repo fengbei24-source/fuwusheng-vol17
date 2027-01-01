@@ -259,6 +259,8 @@ const CHAPTERS = [
   "name": "百花圖鑑",
   "en": "Flower Encyclopedia",
   "lead": "四種花系，各自的花期。",
+  "intro": "服科所的課程分成四個模組，每個模組就像一種花系。",
+  "modules": [{"code": "SID", "name": "服務創新與設計", "en": "Service Innovation & Design", "text": "從使用者研究、發想、原型到提出服務概念，學習把設計方法用在新服務的開發。"}, {"code": "SMM", "name": "服務行銷與管理", "en": "Service Marketing & Management", "text": "理解服務行銷的理論，應用到真實的商業情境，並重視人與科技的結合。"}, {"code": "IS", "name": "資訊系統", "en": "Information Systems", "text": "學習軟體開發的技術與工具，打造現代的 IT 服務，強調資訊科技在服務傳遞與科技創業的應用。"}, {"code": "BA", "name": "商業分析", "en": "Business Analytics", "text": "用資料驅動決策，重視人本與社會責任，並透過分析協助服務創新與設計。"}],
   "entries": [
    {
     "id": "sid-bcd",

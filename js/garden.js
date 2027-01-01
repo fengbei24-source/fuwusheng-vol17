@@ -9,7 +9,7 @@ $('.en').textContent = chapter.en;
 $('h1').textContent = chapter.name;
 $('.lead').textContent = chapter.lead;
 // 四朵花時大標放中間，其他數量時大標在上、花排成列
-$('main').classList.add(chapter.entries.length === 4 ? 'around' : 'rows');
+$('main').classList.add(chapter.entries.length === 4 && !chapter.modules ? 'around' : 'rows');
 $('.switch').hidden = !chapter.entries.length;
 
 chapter.entries.forEach((f, i) => {
@@ -38,3 +38,12 @@ document.querySelectorAll('[data-view]').forEach((btn) => btn.addEventListener('
   list.hidden = !isList;
   document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b === btn));
 }));
+
+// 百花圖鑑開頭：先介紹四個模組的簡稱
+if (chapter.modules) {
+  document.querySelector('.lead').insertAdjacentHTML('afterend', `<section class="modules">
+    <p>${chapter.intro}</p>
+    <dl>${chapter.modules.map((m) => `<div><dt><b>${m.code}</b>${m.name}<small>${m.en}</small></dt><dd>${m.text}</dd></div>`).join('')}</dl>
+    <a href="https://www.iss.nthu.edu.tw/Modules" target="_blank" rel="noopener">到系網看各模組的完整課程 →</a>
+  </section>`);
+}

@@ -107,3 +107,20 @@ body::after { content: ""; position: fixed; inset: 0; background: url(../assets/
 @keyframes sprout { 0% { opacity: 0; transform: scale(.2); } 35%, 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.8); } }
 @keyframes open { from { transform: scale(.12); opacity: 0; } 30% { opacity: 1; } }
 @keyframes rise { from { transform: scale(.5, .05); opacity: 0; } 20% { opacity: 1; } }
+
+/* 百花圖鑑：模組介紹 */
+.modules { max-width: 900px; margin: 0 auto; padding: 16px 20px 8px; }
+.modules > p { text-align: center; margin: 0 0 16px; }
+.modules dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; margin: 0; }
+.modules dl div { padding: 16px 18px; background: #f3efe6; }
+.modules dt { font: 600 17px 'Noto Serif TC', serif; }
+.modules dt b { display: inline-block; min-width: 44px; margin-right: 8px; font: 600 18px 'Space Grotesk', sans-serif; }
+.modules dt small { display: block; font: italic 15px 'Instrument Serif', serif; color: #8b8175; }
+.modules dd { margin: 8px 0 0; font-size: 14px; line-height: 1.8; }
+.modules > a { display: block; margin-top: 12px; text-align: center; font-size: 13px; color: #6f675c; }
+/* 有模組介紹的頁面：四朵花排兩排，各兩朵 */
+@media (min-width: 768px) {
+  .rows:has(.modules) .bed { max-width: 700px; margin-inline: auto; }
+  .rows:has(.modules) .bed li:nth-child(3n+2) { translate: none; }
+  .rows:has(.modules) .bed li:nth-child(even) { translate: 0 28px; }
+}

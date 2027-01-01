@@ -10,6 +10,19 @@ $('.bloom').innerHTML = flowerSVG(f.shape);
 // 開場和目錄底部一樣：梗先長出來，頂端結花苞，再開成花
 const stem = document.querySelector('.bloom svg:not(.water) > path');
 if (stem) stem.setAttribute('pathLength', '1');
+// 薰衣草沒有單一花苞：整穗先結小花苞，再由下往上綻開
+if (f.shape === 'lavender') {
+  const florets = [...document.querySelectorAll('.bloom .head ellipse')];
+  const bottom = Math.max(...florets.map((el) => +el.getAttribute('cy')));
+  florets.forEach((el) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'floret');
+    g.style.setProperty('--d', `${(bottom - el.getAttribute('cy')) / 110}s`);
+    el.before(g);
+    g.append(el);
+  });
+  $('.bloom .head path').setAttribute('pathLength', '1');
+}
 if (!['bud', 'lavender'].includes(f.shape)) {
   $('.bloom .head').insertAdjacentHTML('beforebegin', `<g class="sprout">${HEADS.bud()}</g>`);
 }

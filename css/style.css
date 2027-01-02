@@ -193,3 +193,27 @@ a{color:#333}a:hover{color:#000}
   .step-art { order: -1; align-self: center; width: 130px; height: 130px; margin-bottom: 6px; }
   .howto em { flex: none; }
 }
+
+/* 依模組推薦 */
+.pick-module { margin: 0 0 40px; font-family: 'Noto Sans TC', sans-serif; }
+.pick-module p { margin: 0 0 14px; font-size: 15px; line-height: 1.7; color: #6f675c; }
+.rec-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.rec-tabs button { padding: 9px 16px; border: 1px solid #111; border-radius: 999px; background: none; font: 400 14px 'Noto Sans TC', sans-serif; color: #111; cursor: pointer; }
+.rec-tabs button b { margin-right: 6px; font-family: 'Space Grotesk', sans-serif; }
+.rec-tabs button[aria-pressed="true"] { background: #111; color: #fff; }
+.rec-result { margin-top: 18px; padding: 20px 18px; background: #f3efe6; }
+.rec-result h4 { margin: 18px 0 8px; font: 600 16px 'Noto Serif TC', serif; }
+.rec-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.rec-card { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: #fbf9f4; color: #111; text-decoration: none; }
+.rec-card svg { flex: none; width: 44px; height: 60px; }
+.rec-card b { display: block; font-size: 15px; line-height: 1.5; }
+.rec-card small { display: block; font-size: 12px; line-height: 1.5; color: #6f675c; }
+.rec-all { margin-top: 16px; padding: 6px 0; border: 0; border-bottom: 1px solid #111; background: none; font: 500 15px 'Noto Serif TC', serif; color: #111; cursor: pointer; }
+.rec-all::after { content: ' ↓'; }
+.rec-all[aria-expanded="true"]::after { content: ' ↑'; }
+.toc.list-closed .toc-hint, .toc.list-closed ul { display: none !important; }
+
+/* 目錄大標改成問句：字級縮小，手機上固定斷在「你想先逛／哪一片花圃？」 */
+.toc h2#toc-title { font-size: clamp(32px, 9vw, 56px) !important; line-height: 1.3 !important; font-weight: 500 !important; word-break: keep-all; }
+.closing-en { display: block; margin-top: 10px; font: italic 400 0.8em/1.5 'Instrument Serif', serif; color: #6f675c; }
+.closing-zh { display: inline-block; }
